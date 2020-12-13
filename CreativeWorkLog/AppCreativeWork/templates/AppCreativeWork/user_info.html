@@ -1,0 +1,33 @@
+{% extends 'AppCreativeWork/main.html' %}
+
+{% block content %}
+        <br>
+<div class="row">
+    <div class="col-md">
+        <div class="card card-body">
+            <h5>User Information Dashboard</h5>
+        </div>
+        <div class="card card-body">
+            <table class="table">
+                <tr>
+                    <th></th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Edit</th>
+                </tr>
+                {% for i in employees %}
+                    <tr>
+                        <td><a class="btn btn-sm btn-info" href="{% url 'employee' i.id %}">Manage Creative Work</a></td>
+                        <td>{{i.first_name}}</td>
+                        <td>{{i.last_name}}</td>
+                        <td>{{i.email}}</td>
+                        <td><a class="btn btn-sm btn-info"href="">Edit</a></td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

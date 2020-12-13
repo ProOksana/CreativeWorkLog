@@ -1,0 +1,37 @@
+{% extends 'AppCreativeWork/main.html' %}
+
+{% block content %}
+        <br>
+<div class="row">
+    <div class="col-md">
+        <div class="card card-body">
+            <h5>Work Time per Month</h5>
+        </div>
+        <div class="card card-body">
+            <a class="btn btn-primary  btn-sm btn-block" href="{% url 'create_tech' %}">Add Record</a>
+            <table class="table">
+                <tr>
+                    <th>Year</th>
+                    <th>Month</th>
+                    <th>Working Hours</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+                {% for i in techs %}
+                    <tr>
+                        <td>{{i.year}}</td>
+                        <td>{{i.month}}</td>
+                        <td>{{i.working_hours}}</td>
+                        <td><a class="btn btn-sm btn-info"href="{% url 'update_tech' i.id %}">Edit</a></td>
+                        <td><a class="btn btn-sm btn-danger"href="{% url 'delete_tech' i.id %}">Delete</a></td>
+                    </tr>
+                {% endfor %}
+
+            </table>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+

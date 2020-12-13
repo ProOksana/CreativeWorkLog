@@ -1,0 +1,56 @@
+{% extends 'AppCreativeWork/main.html' %}
+
+{% block content %}
+{#<br>#}
+{##}
+{#<div class="row">#}
+{#	<div class="col-md">#}
+{#		<div class="card card-body">#}
+{#			<h5>New Creative Work Log:</h5>#}
+{#			<hr>#}
+{#			<a class="btn btn-outline-info  btn-sm btn-block" href="{% url 'create_log' %}">Add Log</a>#}
+{##}
+{#		</div>#}
+{#	</div>#}
+
+        <br>
+<div class="row">
+    <div class="col-md">
+        <div class="card card-body">
+             <a class="btn btn-primary  btn-sm btn-block" href="{% url 'create_log' employee.id %}">Add New Log</a>
+            <h5>My Logs</h5>
+        </div>
+        <div class="card card-body">
+            <table class="table">
+                <tr>
+                    <th>Employee</th>
+                    <th>Year</th>
+                    <th>Month</th>
+                    <th>Date of log</th>
+                    <th>Vacations Hours</th>
+                    <th>Creative Work Hours</th>
+                    <th>Creative Work Percentage</th>
+                    <th>Source Link</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+                {% for i in logs %}
+                    <tr>
+                        <td>{{i.employee.first_name}}</td>
+                        <td>{{i.tech.year}}</td>
+                        <td>{{i.tech.month}}</td>
+                        <td>{{i.date_log}}</td>
+                        <td>{{i.vacations_hours}}</td>
+                        <td>{{i.creative_hours}}</td>
+                        <td>{{'calculate'}}</td>
+                        <td>{{i.link_vcs}}</td>
+                        <td><a class="btn btn-sm btn-info" href="{% url 'update_log' employee.id i.id %}">Edit</a></td>
+                        <td><a class="btn btn-sm btn-danger" href="{% url 'delete_log' employee.id i.id %}">Delete</a></td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

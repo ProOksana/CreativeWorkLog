@@ -1,0 +1,40 @@
+{% extends 'AppCreativeWork/main.html' %}
+
+{% block content %}
+
+        <br>
+<div class="row">
+    <div class="col-md">
+        <div class="card card-body">
+            <h5>Employee's Creative Work History</h5>
+        </div>
+        <div class="card card-body">
+            <table class="table">
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Year</th>
+                    <th>Month</th>
+                    <th>Creative Work Percentage</th>
+                    <th>Source Link</th>
+                    <th>Signature</th>
+                </tr>
+                {% for i in logs %}
+                    <tr>
+                        <td>{{i.employee.first_name}}</td>
+                        <td>{{i.employee.last_name}}</td>
+                        <td>{{i.tech.year}}</td>
+                        <td>{{i.tech.month}}</td>
+                        <td>{{'calculate'}}</td>
+                        <td>{{i.link_vcs}}</td>
+                        <td>{{signature}}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
